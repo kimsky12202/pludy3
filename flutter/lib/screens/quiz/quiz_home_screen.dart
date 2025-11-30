@@ -117,20 +117,20 @@ class _QuizHomeScreenState extends State<QuizHomeScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            width: 100,
-            height: 100,
+            width: 75,
+            height: 75,
             decoration: BoxDecoration(
               color: colorScheme.surface,
               shape: BoxShape.circle,
               border: Border.all(color: Colors.grey, width: 2),
             ),
-            child: Icon(Icons.quiz_outlined, size: 50, color: Colors.grey),
+            child: Icon(Icons.quiz_outlined, size: 35, color: Colors.grey),
           ),
           SizedBox(height: 20),
           Text(
             '아직 퀴즈가 없습니다',
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 15,
               fontWeight: FontWeight.bold,
               color: colorScheme.onSurface, // 글자색 반전 (중요!)
             ),
