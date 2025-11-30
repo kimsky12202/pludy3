@@ -2,11 +2,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:capstone/main.dart';
+import 'package:capstone/providers/theme_provider.dart';
 
 void main() {
   testWidgets('Chat screen shows app bar', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(MyApp());
+    final themeProvider = ThemeProvider();
+    await tester.pumpWidget(MyApp(themeProvider: themeProvider));
 
     // Verify that app bar with title exists
     expect(find.text('AI Chat'), findsOneWidget);
