@@ -6,6 +6,7 @@ import '../../models/quiz_models.dart';
 import 'quiz_play_screen.dart';
 import 'ai_quiz_generate_screen.dart';
 import 'quiz_edit_screen.dart';
+import 'quiz_create_screen.dart';
 
 class QuizHomeScreen extends StatefulWidget {
   const QuizHomeScreen({super.key});
@@ -94,18 +95,40 @@ class _QuizHomeScreenState extends State<QuizHomeScreen> {
                 ),
               ),
 
-      // [기능 유지 3] 플로팅 버튼 (AI 생성)
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => AIQuizGenerateScreen()),
-          ).then((_) => _loadQuizzes());
-        },
-        backgroundColor: colorScheme.primary, // 흑/백 반전
-        foregroundColor: colorScheme.onPrimary, // 백/흑 반전
-        icon: Icon(Icons.auto_awesome),
-        label: Text('AI 퀴즈 생성', style: TextStyle(fontWeight: FontWeight.bold)),
+      // [기능 유지 3] 플로팅 버튼 2개 (AI 생성 + 직접 만들기)
+      floatingActionButton: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // 직접 만들기 버튼
+          FloatingActionButton.extended(
+            heroTag: 'manual_create',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => QuizCreateScreen()),
+              ).then((_) => _loadQuizzes());
+            },
+            backgroundColor: colorScheme.secondary,
+            foregroundColor: colorScheme.onSecondary,
+            icon: Icon(Icons.edit),
+            label: Text('직접 만들기', style: TextStyle(fontWeight: FontWeight.bold)),
+          ),
+          SizedBox(height: 12),
+          // AI 퀴즈 생성 버튼
+          FloatingActionButton.extended(
+            heroTag: 'ai_generate',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => AIQuizGenerateScreen()),
+              ).then((_) => _loadQuizzes());
+            },
+            backgroundColor: colorScheme.primary,
+            foregroundColor: colorScheme.onPrimary,
+            icon: Icon(Icons.auto_awesome),
+            label: Text('AI 퀴즈 생성', style: TextStyle(fontWeight: FontWeight.bold)),
+          ),
+        ],
       ),
     );
   }
@@ -138,19 +161,36 @@ class _QuizHomeScreenState extends State<QuizHomeScreen> {
           SizedBox(height: 6),
           Text('첫 퀴즈를 만들어보세요!', style: TextStyle(color: Colors.grey)),
           SizedBox(height: 20),
+          // 직접 만들기 버튼
           OutlinedButton.icon(
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => AIQuizGenerateScreen()),
+                MaterialPageRoute(builder: (context) => QuizCreateScreen()),
               ).then((_) => _loadQuizzes());
             },
             style: OutlinedButton.styleFrom(
               foregroundColor: colorScheme.onSurface,
               side: BorderSide(color: colorScheme.onSurface),
             ),
-            icon: Icon(Icons.add),
-            label: Text('만들기'),
+            icon: Icon(Icons.edit),
+            label: Text('직접 만들기'),
+          ),
+          SizedBox(height: 12),
+          // AI 퀴즈 생성 버튼
+          ElevatedButton.icon(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => AIQuizGenerateScreen()),
+              ).then((_) => _loadQuizzes());
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: colorScheme.primary,
+              foregroundColor: colorScheme.onPrimary,
+            ),
+            icon: Icon(Icons.auto_awesome),
+            label: Text('AI로 만들기'),
           ),
         ],
       ),
